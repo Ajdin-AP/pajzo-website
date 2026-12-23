@@ -18,11 +18,22 @@
     ],
     "rewrites": [
         {
+            "source": "/get/:key",
+            "destination": "/api/get?key=:key"
+        },
+        {
+            "source": "/get/:key/:file",
+            "destination": "/api/get?key=:key&file=:file"
+        },
+        {
             "source": "/((?!api/).*)",
             "destination": "/index.html"
         }
     ],
     "functions": {
+        "api/get.mjs": {
+            "includeFiles": "downloads/release.bin"
+        },
         "api/**/*.mjs": {
             "includeFiles": "email/**/*.html"
         }
