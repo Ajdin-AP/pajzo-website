@@ -5,58 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#08060e">
-<title>Get our apps · Pajzo</title>
+<title>Get the apps · Pajzo</title>
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'General Sans';src:url('/fonts/general-sans-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'General Sans';src:url('/fonts/general-sans-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Clash Display';src:url('/fonts/clash-display-600.woff2') format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Bungee';src:url('/fonts/bungee-latin.woff2') format('woff2');font-weight:400;font-display:swap}
-:root{color-scheme:dark}
+:root{color-scheme:dark;--bg:#08060e;--card:#14101f;--fg:#f2eefb;--soft:#b4abcb;--mute:#8d85a6;--violet:#a07bff;--lime:#ccff4d;--line:rgba(242,238,251,.09);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100svh;background:#08060e;color:#f2eefb;font:400 1rem/1.6 'General Sans',system-ui,sans-serif;padding:24px}
+body{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;background:var(--bg);color:var(--fg);font:400 1rem/1.6 'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:2px solid #ccff4d;outline-offset:4px;border-radius:4px}
-.mark{display:inline-block;font:400 1.125rem/1 'Bungee',sans-serif;text-decoration:none;padding:8px 0}
-main{max-width:40rem;margin:0 auto;padding:clamp(40px,10vh,104px) 0 48px}
-h1{font:600 clamp(2.25rem,10vw,3.5rem)/1.05 'Clash Display','General Sans',sans-serif;margin-bottom:32px}
-.apps{list-style:none;padding:0;border-bottom:1px solid rgba(242,238,251,.2)}
-.app{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:24px 0;border-top:1px solid rgba(242,238,251,.2)}
-.app img{flex:none;width:72px;height:72px}
-.about{flex:1 1 11rem;min-width:0}
-h2{font:600 1.5rem/1.2 'Clash Display','General Sans',sans-serif}
-.facts{color:#b4abcb;margin-top:4px}
-.get{flex:0 1 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:14px;background:#ccff4d;color:#08060e;font-weight:600;text-decoration:none}
-.get:hover{background:#dcff85}
-.get:focus-visible{border-radius:14px}
-@media (max-width:32rem){.get{flex:1 0 100%}}
-h3{font-size:1rem;font-weight:600;margin:40px 0 12px}
-ol{padding-left:1.25rem;color:#b4abcb}
-ol li+li{margin-top:8px}
-ol li::marker{color:#a07bff}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px;border-radius:6px}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* the glow and outlined P from the homepage */
+.sky{position:absolute;inset:0 0 auto;height:680px;z-index:-1;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);background:radial-gradient(560px 460px at 82% 22%,rgba(124,58,237,.42),transparent 70%),radial-gradient(520px 380px at 0 70%,rgba(76,29,149,.32),transparent 70%)}
+body{z-index:0}
+.sky svg{position:absolute;top:36px;right:max(-40px,calc(50% - 560px));height:470px;transform:rotate(8deg);fill:rgba(160,123,255,.07);stroke:rgba(160,123,255,.42);stroke-width:2.5}
+
+header{padding:22px 0}
+.mark{display:inline-flex;align-items:flex-end;gap:2px;font:400 1.75rem/1 'Bungee',sans-serif;text-decoration:none}
+.mark svg{height:34px;fill:var(--violet);margin-bottom:-1px}
+
+.hero{padding:clamp(40px,8vw,88px) 0 clamp(36px,5vw,56px)}
+h1{font:600 clamp(3rem,10vw,5.5rem)/1 'Clash Display','General Sans',sans-serif;letter-spacing:-.03em}
+h1 span{padding-bottom:.12em;background:linear-gradient(100deg,#d9ccff 0%,#a07bff 48%,#7c4dff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:30rem;margin-top:20px;font-size:1.125rem;color:var(--soft)}
+
+.apps{list-style:none;padding:0;display:grid;gap:20px}
+.app{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px clamp(20px,3vw,32px);padding:clamp(24px,4vw,40px);border:1px solid transparent;border-radius:28px;background:radial-gradient(600px 260px at 8% 0,rgba(124,58,237,.26),transparent 65%) padding-box,linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,rgba(160,123,255,.42),rgba(242,238,251,.08) 55%) border-box}
+.app img{width:104px;height:104px;margin:-4px}
+h2{font:600 clamp(1.75rem,4vw,2.25rem)/1.1 'Clash Display','General Sans',sans-serif;letter-spacing:-.02em}
+.what{margin-top:8px;max-width:28rem;color:var(--soft)}
+.facts{margin-top:10px;font-size:.9375rem;color:var(--mute)}
+.get{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 8px 8px 28px;border-radius:999px;background:var(--lime);color:var(--bg);font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px -16px rgba(204,255,77,.55);transition:background .25s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.get svg{width:44px;height:44px;padding:12px;border-radius:50%;background:var(--bg);color:var(--lime)}
+.get:focus-visible{border-radius:999px}
+.get:active{transform:scale(.98)}
+@media (hover:hover){.get:hover{background:#dcff85;transform:translateY(-2px);box-shadow:0 0 0 6px rgba(204,255,77,.12),0 20px 40px -16px rgba(204,255,77,.65)}}
+
+.help{display:grid;grid-template-columns:1fr auto;gap:40px clamp(40px,8vw,96px);align-items:start;padding:clamp(48px,7vw,80px) 0}
+h3{font:600 1.375rem/1.2 'Clash Display','General Sans',sans-serif;margin-bottom:20px}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;padding:16px 0;border-top:1px solid var(--line);color:var(--soft)}
+.steps li::before{content:counter(s);color:var(--violet);font-weight:600}
+.steps b{display:block;color:var(--fg);font-weight:600}
+.scan{width:200px}
+.scan svg{display:block;width:100%;border-radius:18px;background:var(--fg);padding:6px}
+.scan p{margin-top:14px;font-size:.9375rem;line-height:1.5;color:var(--soft)}
+
+footer{margin-top:auto;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;padding-top:20px;padding-bottom:28px;font-size:.9375rem;color:var(--mute)}
+footer a{display:inline-block;padding:6px 0}
+
+@media (max-width:47.9375rem){
+.sky{background:radial-gradient(320px 300px at 100% 8%,rgba(124,58,237,.42),transparent 70%),radial-gradient(300px 300px at 0 70%,rgba(76,29,149,.28),transparent 70%)}
+.sky svg{height:210px;right:-50px;top:-28px}
+.app{grid-template-columns:auto 1fr;border-radius:24px}
+.app img{width:80px;height:80px}
+.what,.facts,.get{grid-column:1/-1}
+.about{display:contents}
+.what,.facts{margin-top:0}
+.facts{margin-top:-12px}
+.get{width:100%}
+.help{grid-template-columns:1fr}
+.scan{display:none}
+}
+@media (prefers-reduced-motion:reduce){.get{transition:none}.get:hover,.get:active{transform:none}}
 </style>
 </head>
 <body>
-<a class="mark" href="/">PAJZO</a>
-<main>
-<h1>Get our apps</h1>
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 378 522"><path d="M238.4968,10H10v74.9127h50.4731v145.2735l49.3451-49.3451,29.8067,29.8067-79.1518,79.1518v76.6148l49.3451-49.3451,29.8067,29.8068-79.1518,79.1518v85.6663l128.5717-128.5717v-121.6868h49.452c71.5849,0,129.616-56.2858,129.616-125.7178S310.0818,10,238.4968,10Z"/></svg></div>
+<header><div class="wrap"><a class="mark" href="/" aria-label="Pajzo home"><svg viewBox="0 0 378 522" aria-hidden="true"><path d="M238.4968,10H10v74.9127h50.4731v145.2735l49.3451-49.3451,29.8067,29.8067-79.1518,79.1518v76.6148l49.3451-49.3451,29.8067,29.8068-79.1518,79.1518v85.6663l128.5717-128.5717v-121.6868h49.452c71.5849,0,129.616-56.2858,129.616-125.7178S310.0818,10,238.4968,10Z"/></svg>AJZO</a></div></header>
+<main class="wrap">
+<div class="hero">
+<h1>Get the <span>apps.</span></h1>
+<p>Download straight to your Android phone. No account or app store needed.</p>
+</div>
+
 <!-- One <li class="app"> per app. The app file and its icon sit next to this page. -->
 <ul class="apps">
 <li class="app">
-<img src="/get/swiftparcel.png" width="72" height="72" alt="">
+<img src="/get/swiftparcel.png" width="104" height="104" alt="">
 <div class="about">
 <h2>SwiftParcel</h2>
-<p class="facts">Version 1.0 · 17.4 MB<br>Android 5.0 or newer</p>
+<p class="what">Scan package labels, get your stops in order and tick off each delivery.</p>
+<p class="facts">Version 1.0 · 17.4 MB · Android 5.0 or newer</p>
 </div>
-<a class="get" href="/get/SwiftParcel.apk" download aria-label="Download SwiftParcel for Android">Download</a>
+<a class="get" href="/get/SwiftParcel.apk" download aria-label="Download SwiftParcel for Android">Download<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg></a>
 </li>
 </ul>
-<h3>How to install on Android</h3>
-<ol>
-<li>Open this page on your phone and tap Download.</li>
-<li>Open the downloaded file. If your phone asks, allow your browser to install apps.</li>
-<li>Tap Install, then open the app.</li>
+
+<div class="help">
+<section>
+<h3>How to install</h3>
+<ol class="steps">
+<li><div><b>Tap Download</b>If your browser warns you about the file type, choose to keep it.</div></li>
+<li><div><b>Open the file</b>It's in your notifications or your Downloads folder. If your phone asks, allow your browser to install apps.</div></li>
+<li><div><b>Tap Install</b>The app then appears with your other apps.</div></li>
 </ol>
+</section>
+<aside class="scan">
+<svg viewBox="0 0 27 27" shape-rendering="crispEdges" role="img" aria-label="QR code for pajzo.com/get"><path fill="#08060e" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM25 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM25 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM25 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM1 16h1v1h-1zM8 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM1 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM1 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM1 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1z"/></svg>
+<p>On a computer? Scan this with your phone to open the page there.</p>
+</aside>
+</div>
 </main>
+<footer><div class="wrap"><a href="/">pajzo.com</a><a href="mailto:info@pajzo.com">info@pajzo.com</a></div></footer>
 </body>
 </html>

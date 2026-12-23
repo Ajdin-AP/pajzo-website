@@ -22,6 +22,10 @@
             "destination": "/get/index.html"
         },
         {
+            "source": "/get/",
+            "destination": "/get/index.html"
+        },
+        {
             "source": "/get/:key",
             "destination": "/api/get?key=:key"
         },
