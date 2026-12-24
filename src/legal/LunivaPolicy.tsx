@@ -16,7 +16,10 @@ const LunivaPolicy = () => (
       Luniva has no accounts, no sign-up, no analytics, no advertising, and no
       tracking of any kind. There is no server that belongs to us. Everything
       you write (your prayers, tasks, Qur&rsquo;an reading, dhikr, journal and
-      reflections) is stored on your own device, and we never see it.
+      reflections) is stored on your own device, and we never see it. The one
+      exception is a message you choose to send us from the app (Settings →
+      Send feedback). That reaches us as an email, and it contains only what you
+      write plus, if you leave the switch on, a line about your app and device.
     </p>
 
     <h2>What Luniva stores on your device</h2>
@@ -66,10 +69,10 @@ const LunivaPolicy = () => (
       location manually.
     </p>
 
-    <h2>iCloud sync (optional, off by default)</h2>
+    <h2>iCloud sync (optional)</h2>
     <p>
-      If you turn on Sync with iCloud (Settings → Data), your Luniva data file
-      is copied to your own private iCloud storage so your devices stay in step.
+      If your device is signed in to iCloud, Sync with iCloud is on unless you
+      switch it off (Settings → Data), and your Luniva data is copied to your own private iCloud storage so your devices stay in step.
       That data lives in your personal Apple account, governed by
       Apple&rsquo;s privacy policy. We cannot access it, and it is not shared
       with us or anyone else. Turning the setting off stops syncing; you can
@@ -79,67 +82,34 @@ const LunivaPolicy = () => (
 
     <h2>Qur&rsquo;an text</h2>
     <p>
-      The Qur&rsquo;an text and translations are fetched from the public
-      Quran.com API (<code>api.quran.com</code>) and then cached on your device
+      The Qur&rsquo;an text and translations are fetched from
+      QuranEnc.com (<code>quranenc.com</code>) and then cached on your device
       so the app works offline. These requests contain only which page and
       translation are being requested. No personal information, and nothing you
       have written, is included. As with any internet request, the service can
-      see your device&rsquo;s IP address. Quran.com&rsquo;s own privacy policy
+      see your device&rsquo;s IP address. QuranEnc.com&rsquo;s own privacy policy
       applies to that request. You can download the whole muṣḥaf once (Settings
       → Qur&rsquo;an) after which the app needs no network for reading at all.
     </p>
 
-    <h2>AI features (optional, off by default)</h2>
+    <h2>AI features (optional)</h2>
     <p>
-      Luniva has two optional AI features: Ask, which answers questions about
-      the religion from the app&rsquo;s own library of verified texts, and an
-      understanding check for what you have read of the Qur&rsquo;an. They are
-      off unless you turn them on.
+      Luniva 1.0 has two optional AI features: Ask, which answers questions
+      about the religion from the app&rsquo;s own library of verified texts, and
+      an understanding check for what you have read of the Qur&rsquo;an. They
+      are only offered on iPhones that support Apple Intelligence, and you can
+      switch them off at any time in Settings → Intelligence.
     </p>
     <p>
-      By default they run on Apple Intelligence, Apple&rsquo;s language model on
-      your iPhone. Your questions, notes and answers are processed on the device
-      and are not sent to us, to Apple or to anyone else.
+      Both run on Apple Intelligence, Apple&rsquo;s language model on your
+      iPhone. Your questions, notes and answers are processed on the device and
+      are not sent to us, to Apple or to anyone else. Luniva does not use any
+      cloud AI provider.
     </p>
     <p>
-      If your iPhone does not support Apple Intelligence, or you prefer to, you
-      can instead choose a cloud provider and add your own API key. The app asks
-      for your permission before that is first used. If you do:
-    </p>
-    <ul>
-      <li>
-        Your key is stored in your device&rsquo;s Keychain. It is never included
-        in your data file, your export, or any backup, and it is never sent to
-        us.
-      </li>
-      <li>
-        When a feature runs, the relevant text is sent directly from your device
-        to the provider you chose: OpenAI (ChatGPT), Google (Gemini) or xAI
-        (Grok). Specifically: for Ask, your question, the last
-        few messages of the conversation, your chosen school (madhab), the app
-        language, the name of the city set for your prayer times, today&rsquo;s
-        date, and the excerpts from the app&rsquo;s library that match your
-        question; for the Qur&rsquo;an check, the sūrah and āyāt concerned with
-        their translation, your notes on them and your answers.
-      </li>
-      <li>
-        Questions the app recognises as being about divorce, inheritance,
-        accusations of disbelief, medical ethics or legal disputes are answered
-        on your device with a referral to a qualified scholar, and are never
-        sent to any provider.
-      </li>
-      <li>
-        That request goes to the provider under their privacy policy and terms,
-        and any usage is billed to your account with them.
-      </li>
-      <li>
-        Nothing is sent to us at any point, and nothing is sent to any provider
-        while the feature is switched off.
-      </li>
-    </ul>
-    <p>
-      You can switch AI off, go back to Apple Intelligence, or remove your key
-      at any time in Settings → Intelligence.
+      Earlier test versions of Luniva let you add your own key for a cloud AI
+      provider. That option has been removed, and any key saved by an earlier
+      version is erased from your device&rsquo;s Keychain when you open the app.
     </p>
 
     <h2>Notifications, alarms, widgets and Lock Screen</h2>
@@ -162,18 +132,50 @@ const LunivaPolicy = () => (
       us or to anyone else.
     </p>
 
-    <h2>Face ID / Touch ID</h2>
+    <h2>Feedback you send</h2>
     <p>
-      If you clear a day&rsquo;s entries, iOS may ask you to confirm with Face
-      ID, Touch ID or your passcode. That check is performed entirely by iOS.
-      Luniva only receives a yes or no, and never sees your biometric data.
+      Settings → Send feedback (and a page in the welcome) lets you report a
+      problem, a wrong translation or an idea. Nothing is sent unless you write
+      a message and tap Send.
+    </p>
+    <p>
+      What is sent: the kind of note you picked (problem, translation, idea,
+      other), the message you wrote, and when you wrote it. If you leave
+      &ldquo;Include app and device details&rdquo; on, it also includes the
+      Luniva version, your device model (for example &ldquo;iPhone&rdquo;), its
+      iOS version, the app language and the school (madhab) you chose. The exact
+      line is shown to you on the form before you send it. No name, email
+      address, location or anything else from the app is included, unless you
+      type it into the message yourself.
+    </p>
+    <p>
+      How it is sent: the message goes from your iPhone to Web3Forms
+      (<code>web3forms.com</code>), a form-delivery service, which forwards it
+      to us by email at info@pajzo.com. Web3Forms handles it under its own
+      privacy policy, and like any internet service it can see your
+      device&rsquo;s IP address. If you are offline, the message waits on your
+      device and is sent automatically once you are back online.
+    </p>
+    <p>
+      What we do with it: we read it, use it only to fix and improve Luniva, and
+      never share or sell it. You can ask us to delete a message you sent by
+      writing to info@pajzo.com.
+    </p>
+
+    <h2>Supporting Luniva</h2>
+    <p>
+      If you choose to support Luniva with a donation, the app opens
+      Stripe&rsquo;s payment page in your browser. The payment is handled by
+      Stripe under its own privacy policy. Luniva itself never sees or stores
+      your card or payment details.
     </p>
 
     <h2>What we do not do</h2>
     <ul>
       <li>
-        We do not collect, receive, transmit or store your personal data on any
-        server of ours. We do not operate one.
+        We do not operate any server, and we do not collect, transmit or store
+        your personal data. The only thing we ever receive is feedback you
+        choose to send, as described above.
       </li>
       <li>
         We do not use analytics, crash reporting SDKs, advertising, advertising
@@ -182,7 +184,7 @@ const LunivaPolicy = () => (
       </li>
       <li>
         We do not create user profiles, and we do not sell, rent or share
-        personal data, because we never receive any.
+        personal data, and we receive none apart from feedback you send us.
       </li>
     </ul>
 
@@ -201,9 +203,10 @@ const LunivaPolicy = () => (
     <p>
       If you are in the European Economic Area or the United Kingdom, data
       protection law gives you rights of access, correction, erasure,
-      restriction and portability. Since we do not receive or process your
-      personal data, there is nothing held by us to disclose or erase, but you
-      are welcome to contact us with any question, and we will help you exercise
+      restriction and portability. The only information we hold is
+      feedback you have sent us. You can ask us to see, correct or delete it at
+      any time by writing to info@pajzo.com. Everything else stays on your own
+      device, and you are welcome to contact us with any question, and we will help you exercise
       those rights against the data you hold on your own device.
     </p>
 

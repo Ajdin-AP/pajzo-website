@@ -29,7 +29,7 @@ export const POLICIES: PolicyMeta[] = [
     app: 'Luniva',
     summary:
       'Prayer times, Qur’an, dhikr and daily reflection for iPhone. No accounts, no analytics, no tracking.',
-    updated: '19 November 2026',
+    updated: '24 December 2026',
     load: () => import('./LunivaPolicy'),
   },
 ];
