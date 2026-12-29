@@ -92,24 +92,15 @@ const LunivaPolicy = () => (
       → Qur&rsquo;an) after which the app needs no network for reading at all.
     </p>
 
-    <h2>AI features (optional)</h2>
+    <h2>No AI features</h2>
     <p>
-      Luniva 1.0 has two optional AI features: Ask, which answers questions
-      about the religion from the app&rsquo;s own library of verified texts, and
-      an understanding check for what you have read of the Qur&rsquo;an. They
-      are only offered on iPhones that support Apple Intelligence, and you can
-      switch them off at any time in Settings → Intelligence.
-    </p>
-    <p>
-      Both run on Apple Intelligence, Apple&rsquo;s language model on your
-      iPhone. Your questions, notes and answers are processed on the device and
-      are not sent to us, to Apple or to anyone else. Luniva does not use any
-      cloud AI provider.
-    </p>
-    <p>
-      Earlier test versions of Luniva let you add your own key for a cloud AI
-      provider. That option has been removed, and any key saved by an earlier
-      version is erased from your device&rsquo;s Keychain when you open the app.
+      Luniva has no AI features from version 1.1 on. Version 1.0 had two, Ask
+      and an understanding check for the Qur&rsquo;an, along with a hadith
+      library. They ran on your iPhone and sent nothing to us or to anyone else.
+      If you used them, your old questions and answers may still be stored on
+      your own device and, if you use sync, in your own iCloud; the app no
+      longer uses them. Any key for a cloud AI provider saved by an earlier test
+      version is erased when you open the app.
     </p>
 
     <h2>Notifications, alarms, widgets and Lock Screen</h2>
